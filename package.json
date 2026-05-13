@@ -1,0 +1,12 @@
+{
+  "name": "tienda-milu",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix FrontEnd\" \"npm run dev --prefix BackEnd\"",
+    "build": "npm run build --prefix FrontEnd",
+    "start": "npm run start --prefix BackEnd"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
