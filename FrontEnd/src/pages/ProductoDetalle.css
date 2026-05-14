@@ -1,0 +1,135 @@
+.detalle {
+  padding: 32px 24px;
+  text-align: left;
+}
+
+.detalle-back {
+  display: inline-block;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  transition: opacity 0.2s;
+}
+
+.detalle-back:hover {
+  opacity: 0.8;
+}
+
+.detalle-content {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.detalle-image {
+  width: 400px;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.detalle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.detalle-category {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.detalle-name {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.detalle-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.detalle-description {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.7;
+  margin: 8px 0;
+}
+
+.detalle-stock {
+  font-size: 14px;
+  color: var(--text);
+  margin: 0;
+}
+
+.detalle-loading {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.detalle-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.detalle-favorite-btn {
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.detalle-favorite-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.detalle-favorite-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.detalle-edit-btn {
+  padding: 10px 20px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.detalle-edit-btn:hover {
+  background: var(--code-bg);
+  border-color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .detalle-content {
+    flex-direction: column;
+  }
+
+  .detalle-image {
+    width: 100%;
+    max-height: 350px;
+  }
+}

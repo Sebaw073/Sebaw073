@@ -1,0 +1,18 @@
+.favoritos {
+  padding: 32px 24px;
+  text-align: left;
+}
+
+.favoritos-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0 0 32px;
+}
+
+.favoritos-empty {
+  font-size: 16px;
+  color: var(--text);
+  text-align: center;
+  margin-top: 64px;
+}

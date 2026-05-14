@@ -1,7 +1,13 @@
+import { useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { toggleFavorite, selectIsFavorite } from '../store/favoritesSlice'
 import './ProductCard.css'
 
-function ProductCard({ product, isFavorite, onToggleFavorite }) {
-  const { nombre, precio, descripcion, categoria, imagen } = product
+function ProductCard({ product }) {
+  const { id, nombre, precio, descripcion, categoria, imagen } = product
+  const dispatch = useDispatch()
+  const isFavorite = useSelector(selectIsFavorite(id))
+  const navigate = useNavigate()
 
   const formatPrice = (price) =>
     new Intl.NumberFormat('es-AR', {
@@ -12,8 +18,15 @@ function ProductCard({ product, isFavorite, onToggleFavorite }) {
   return (
     <article className="product-card">
       <button
+        className="edit-btn"
+        onClick={() => navigate(`/producto/editar/${id}`)}
+        aria-label="Editar producto"
+      >
+        ✏️
+      </button>
+      <button
         className={`favorite-btn ${isFavorite ? 'active' : ''}`}
-        onClick={() => onToggleFavorite(product.id)}
+        onClick={() => dispatch(toggleFavorite(id))}
         aria-label={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
       >
         {isFavorite ? '❤️' : '🤍'}
@@ -24,7 +37,12 @@ function ProductCard({ product, isFavorite, onToggleFavorite }) {
         <h3 className="product-name">{nombre}</h3>
         <p className="product-description">{descripcion}</p>
         <span className="product-price">{formatPrice(precio)}</span>
-        <button className="details-btn">Ver más detalles</button>
+        <button
+          className="details-btn"
+          onClick={() => navigate(`/producto/${id}`)}
+        >
+          Ver más detalles
+        </button>
       </div>
     </article>
   )

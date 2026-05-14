@@ -3,6 +3,13 @@
   text-align: left;
 }
 
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
 .home-title {
   font-size: 36px;
   font-weight: 700;
@@ -13,7 +20,24 @@
 .home-subtitle {
   font-size: 16px;
   color: var(--text);
-  margin: 0 0 32px;
+  margin: 0;
+}
+
+.home-add-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.home-add-btn:hover {
+  filter: brightness(0.9);
 }
 
 .products-grid {
