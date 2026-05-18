@@ -1,0 +1,6 @@
+.auth-success-msg {
+  text-align: center;
+  font-size: 16px;
+  color: var(--text);
+  margin-top: 16px;
+}
