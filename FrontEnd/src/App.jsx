@@ -47,7 +47,7 @@ function App() {
         </div>
       </nav>
       <Routes>
-        <Route path="/" element={<Home />}/>
+        <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
         <Route path="/favoritos" element={<ProtectedRoute><Favoritos /></ProtectedRoute>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

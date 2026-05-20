@@ -1,4 +1,5 @@
 ﻿import { Router } from 'express'
+import axios from 'axios'
 import fs from 'fs/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -13,11 +14,7 @@ async function readProducts() {
     const data = await fs.readFile(DATA_PATH, 'utf-8')
     return JSON.parse(data)
   } catch {
-    const res = await fetch('https://fakestoreapi.com/products')
-    if (!res.ok) {
-      throw new Error('Error al obtener productos de la API externa')
-    }
-    const external = await res.json()
+    const { data: external } = await axios.get('https://fakestoreapi.com/products')
     const products = external.map((p) => ({
       id: p.id,
       nombre: p.title,
