@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { login } from '../store/authSlice'
+import { authService } from '../services/authService'
 import './Login.css'
 
 function Login() {
@@ -13,7 +14,7 @@ function Login() {
   const dispatch = useDispatch()
   const from = location.state?.from || '/'
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setError(null)
 
@@ -27,16 +28,13 @@ function Login() {
       return
     }
 
-    const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]')
-    const user = usuarios.find((u) => u.email === email && u.password === password)
-
-    if (!user) {
-      setError('Credenciales inválidas')
-      return
+    try {
+      const data = await authService.login({ email, password })
+      dispatch(login({ user: data.user, token: data.token }))
+      navigate(from, { replace: true })
+    } catch (err) {
+      setError(err.message)
     }
-
-    dispatch(login({ nombre: user.nombre, email: user.email }))
-    navigate(from, { replace: true })
   }
 
   return (

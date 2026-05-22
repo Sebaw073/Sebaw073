@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { api } from '../services/api'
 import './ProductoFormulario.css'
 
 function ProductoFormulario() {
@@ -24,9 +25,7 @@ function ProductoFormulario() {
 
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/productos/${id}`)
-        if (!res.ok) throw new Error('Producto no encontrado')
-        const data = await res.json()
+        const data = await api.get(`/productos/${id}`)
         setFormData({
           nombre: data.nombre,
           precio: String(data.precio),
@@ -65,21 +64,10 @@ function ProductoFormulario() {
     }
 
     try {
-      const url = isEditing
-        ? `http://localhost:5000/api/productos/${id}`
-        : 'http://localhost:5000/api/productos'
-      const method = isEditing ? 'PUT' : 'POST'
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-
-      const data = await res.json()
-
-      if (!res.ok) {
-        throw new Error(data.error || 'Error al guardar el producto')
+      if (isEditing) {
+        await api.put(`/productos/${id}`, payload)
+      } else {
+        await api.post('/productos', payload)
       }
 
       navigate('/')

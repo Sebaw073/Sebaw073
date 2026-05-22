@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { api } from '../services/api'
 import ProductCard from '../components/ProductCard'
 import './Home.css'
 
@@ -12,9 +13,7 @@ function Home() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/productos')
-        if (!res.ok) throw new Error('Error al cargar productos')
-        const data = await res.json()
+        const data = await api.get('/productos')
         setProducts(data)
       } catch (err) {
         setError(err.message)

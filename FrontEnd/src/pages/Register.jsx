@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { authService } from '../services/authService'
 import './Register.css'
 
 function Register() {
@@ -11,7 +12,7 @@ function Register() {
   const [success, setSuccess] = useState(false)
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setError(null)
 
@@ -35,18 +36,13 @@ function Register() {
       return
     }
 
-    const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]')
-
-    if (usuarios.some((u) => u.email === email)) {
-      setError('Este email ya está registrado')
-      return
+    try {
+      await authService.register({ nombre: nombre.trim(), email, password })
+      setSuccess(true)
+      setTimeout(() => navigate('/login'), 2000)
+    } catch (err) {
+      setError(err.message)
     }
-
-    usuarios.push({ nombre: nombre.trim(), email, password })
-    localStorage.setItem('usuarios', JSON.stringify(usuarios))
-    setSuccess(true)
-
-    setTimeout(() => navigate('/login'), 2000)
   }
 
   if (success) {
