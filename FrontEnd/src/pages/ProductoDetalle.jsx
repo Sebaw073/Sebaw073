@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { toggleFavorite, selectIsFavorite } from '../store/favoritesSlice'
+import { api } from '../services/api'
 import './ProductoDetalle.css'
 
 function ProductoDetalle() {
@@ -16,9 +17,7 @@ function ProductoDetalle() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/productos/${id}`)
-        if (!res.ok) throw new Error('Producto no encontrado')
-        const data = await res.json()
+        const data = await api.get(`/productos/${id}`)
         setProduct(data)
       } catch (err) {
         setError(err.message)

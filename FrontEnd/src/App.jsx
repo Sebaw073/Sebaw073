@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import { Routes, Route, NavLink } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-import { selectIsAuthenticated, selectUser, logout } from './store/authSlice'
+import { selectIsAuthenticated, selectUser, selectAuthLoading, logout, initializeAuth } from './store/authSlice'
+import { clearFavorites, fetchFavorites } from './store/favoritesSlice'
 import Home from './pages/Home'
 import Favoritos from './pages/Favoritos'
 import ProductoDetalle from './pages/ProductoDetalle'
@@ -13,7 +15,27 @@ import './App.css'
 function App() {
   const isAuthenticated = useSelector(selectIsAuthenticated)
   const user = useSelector(selectUser)
+  const authLoading = useSelector(selectAuthLoading)
   const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(initializeAuth())
+  }, [dispatch])
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(fetchFavorites())
+    }
+  }, [isAuthenticated, dispatch])
+
+  const handleLogout = () => {
+    dispatch(logout())
+    dispatch(clearFavorites())
+  }
+
+  if (authLoading) {
+    return <p style={{ textAlign: 'center', marginTop: '2rem' }}>Cargando...</p>
+  }
 
   return (
     <>
@@ -30,7 +52,7 @@ function App() {
           {isAuthenticated ? (
             <>
               <span className="nav-user">{user.nombre}</span>
-              <button className="nav-logout-btn" onClick={() => dispatch(logout())}>
+              <button className="nav-logout-btn" onClick={handleLogout}>
                 Cerrar sesión
               </button>
             </>
@@ -67,7 +89,7 @@ function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/producto/:id" element={<ProductoDetalle />}/>        
+        <Route path="/producto/:id" element={<ProductoDetalle />}/>
       </Routes>
     </>
   )
