@@ -45,7 +45,6 @@ function Home() {
     <section className="home">
       <div className="home-header">
         <div>
-          <h1 className="home-title">Tienda Milu</h1>
           <p className="home-subtitle">Descubrí nuestra colección</p>
         </div>
         <button
