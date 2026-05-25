@@ -1,12 +1,14 @@
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { toggleFavorite, selectIsFavorite } from '../store/favoritesSlice'
+import { selectIsAdmin } from '../store/authSlice'
 import './ProductCard.css'
 
-function ProductCard({ product }) {
+function ProductCard({ product, onDelete }) {
   const { id, nombre, precio, descripcion, categoria, imagen } = product
   const dispatch = useDispatch()
   const isFavorite = useSelector(selectIsFavorite(id))
+  const isAdmin = useSelector(selectIsAdmin)
   const navigate = useNavigate()
 
   const formatPrice = (price) =>
@@ -17,13 +19,15 @@ function ProductCard({ product }) {
 
   return (
     <article className="product-card">
-      <button
-        className="edit-btn"
-        onClick={() => navigate(`/producto/editar/${id}`)}
-        aria-label="Editar producto"
-      >
-        ✏️
-      </button>
+      {isAdmin && (
+        <button
+          className="edit-btn"
+          onClick={() => navigate(`/producto/editar/${id}`)}
+          aria-label="Editar producto"
+        >
+          ✏️
+        </button>
+      )}
       <button
         className={`favorite-btn ${isFavorite ? 'active' : ''}`}
         onClick={() => dispatch(toggleFavorite(id))}
@@ -43,6 +47,14 @@ function ProductCard({ product }) {
         >
           Ver más detalles
         </button>
+        {isAdmin && (
+          <button
+            className="delete-btn"
+            onClick={() => onDelete(id)}
+          >
+            🗑️ Eliminar
+          </button>
+        )}
       </div>
     </article>
   )

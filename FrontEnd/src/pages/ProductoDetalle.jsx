@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { toggleFavorite, selectIsFavorite } from '../store/favoritesSlice'
+import { selectIsAdmin } from '../store/authSlice'
 import { api } from '../services/api'
 import './ProductoDetalle.css'
 
@@ -10,6 +11,7 @@ function ProductoDetalle() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const isFavorite = useSelector(selectIsFavorite(Number(id)))
+  const isAdmin = useSelector(selectIsAdmin)
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -28,6 +30,16 @@ function ProductoDetalle() {
 
     fetchProduct()
   }, [id])
+
+  const handleDelete = async () => {
+    if (!window.confirm('¿Estás seguro de eliminar este producto?')) return
+    try {
+      await api.del(`/productos/${id}`)
+      navigate('/', { replace: true })
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
   if (loading) {
     return (
@@ -74,12 +86,22 @@ function ProductoDetalle() {
             >
               {isFavorite ? '❤️ Quitar de favoritos' : '🤍 Agregar a favoritos'}
             </button>
-            <button
-              className="detalle-edit-btn"
-              onClick={() => navigate(`/producto/editar/${id}`)}
-            >
-              ✏️ Editar producto
-            </button>
+            {isAdmin && (
+              <>
+                <button
+                  className="detalle-edit-btn"
+                  onClick={() => navigate(`/producto/editar/${id}`)}
+                >
+                  ✏️ Editar producto
+                </button>
+                <button
+                  className="detalle-delete-btn"
+                  onClick={handleDelete}
+                >
+                  🗑️ Eliminar producto
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

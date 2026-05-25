@@ -22,10 +22,13 @@ router.post('/register', async (req, res) => {
     return res.status(409).json({ error: 'Este email ya está registrado' })
   }
 
-  const hashedPassword = await bcrypt.hash(password, 10)
-  const user = await User.create({ nombre, email, password: hashedPassword })
+  const isAdmin = email === process.env.ADMIN_EMAIL
+  const role = isAdmin ? 'admin' : 'user'
 
-  res.status(201).json({ id: user.id, nombre: user.nombre, email: user.email })
+  const hashedPassword = await bcrypt.hash(password, 10)
+  const user = await User.create({ nombre, email, password: hashedPassword, role })
+
+  res.status(201).json({ id: user.id, nombre: user.nombre, email: user.email, role: user.role })
 })
 
 router.post('/login', async (req, res) => {
@@ -45,11 +48,16 @@ router.post('/login', async (req, res) => {
     return res.status(401).json({ error: 'Credenciales inválidas' })
   }
 
-  const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, {
-    expiresIn: '7d',
-  })
+  const token = jwt.sign(
+    { id: user.id, email: user.email, role: user.role },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  )
 
-  res.json({ token, user: { id: user.id, nombre: user.nombre, email: user.email } })
+  res.json({
+    token,
+    user: { id: user.id, nombre: user.nombre, email: user.email, role: user.role },
+  })
 })
 
 router.get('/me', authMiddleware, async (req, res) => {
