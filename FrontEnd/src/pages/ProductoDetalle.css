@@ -123,6 +123,23 @@
   border-color: var(--text);
 }
 
+.detalle-delete-btn {
+  padding: 10px 20px;
+  border: 2px solid #dc3545;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  color: #dc3545;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.detalle-delete-btn:hover {
+  background: #dc3545;
+  color: #fff;
+}
+
 @media (max-width: 768px) {
   .detalle-content {
     flex-direction: column;

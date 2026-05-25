@@ -1,9 +1,10 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { selectIsAuthenticated, selectAuthLoading } from '../store/authSlice'
+import { selectIsAuthenticated, selectIsAdmin, selectAuthLoading } from '../store/authSlice'
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute({ children, adminOnly }) {
   const isAuthenticated = useSelector(selectIsAuthenticated)
+  const isAdmin = useSelector(selectIsAdmin)
   const authLoading = useSelector(selectAuthLoading)
   const location = useLocation()
 
@@ -13,6 +14,10 @@ function ProtectedRoute({ children }) {
 
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location.pathname }} replace />
+  }
+
+  if (adminOnly && !isAdmin) {
+    return <Navigate to="/" replace />
   }
 
   return children

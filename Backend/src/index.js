@@ -23,7 +23,7 @@ app.use('/api/favoritos', favoritosRouter)
 
 async function start() {
   try {
-    await sequelize.sync()
+    await sequelize.sync({ alter: true })
     console.log('Base de datos conectada')
 
     app.listen(PORT, () => {

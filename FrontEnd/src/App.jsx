@@ -84,7 +84,7 @@ function App() {
         <Route
           path="/producto/nuevo"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute adminOnly>
               <ProductoFormulario />
             </ProtectedRoute>
           }
@@ -92,7 +92,7 @@ function App() {
         <Route
           path="/producto/editar/:id"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute adminOnly>
               <ProductoFormulario />
             </ProtectedRoute>
           }

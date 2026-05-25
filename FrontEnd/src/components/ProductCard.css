@@ -123,3 +123,20 @@
 .details-btn:hover {
   filter: brightness(0.9);
 }
+
+.delete-btn {
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.delete-btn:hover {
+  filter: brightness(0.9);
+}

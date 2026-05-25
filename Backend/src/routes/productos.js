@@ -1,6 +1,7 @@
 ﻿import { Router } from 'express'
 import { Product } from '../models/index.js'
 import authMiddleware from '../middleware/auth.js'
+import adminMiddleware from '../middleware/admin.js'
 
 const router = Router()
 
@@ -25,7 +26,7 @@ router.get('/:id', async (req, res) => {
   res.json(product)
 })
 
-router.post('/', authMiddleware, async (req, res) => {
+router.post('/', authMiddleware, adminMiddleware, async (req, res) => {
   const { nombre, precio, descripcion, categoria, stock, imagen } = req.body
 
   if (!nombre || !precio || !descripcion || !categoria || stock === undefined || stock === '' || !imagen) {
@@ -55,7 +56,7 @@ router.post('/', authMiddleware, async (req, res) => {
   res.status(201).json(product)
 })
 
-router.put('/:id', authMiddleware, async (req, res) => {
+router.put('/:id', authMiddleware, adminMiddleware, async (req, res) => {
   const id = Number(req.params.id)
 
   if (isNaN(id)) {
@@ -95,6 +96,24 @@ router.put('/:id', authMiddleware, async (req, res) => {
   })
 
   res.json(product)
+})
+
+router.delete('/:id', authMiddleware, adminMiddleware, async (req, res) => {
+  const id = Number(req.params.id)
+
+  if (isNaN(id)) {
+    return res.status(400).json({ error: 'ID inválido' })
+  }
+
+  const product = await Product.findByPk(id)
+
+  if (!product) {
+    return res.status(404).json({ error: 'Producto no encontrado' })
+  }
+
+  await product.destroy()
+
+  res.json({ message: 'Producto eliminado correctamente' })
 })
 
 export default router
