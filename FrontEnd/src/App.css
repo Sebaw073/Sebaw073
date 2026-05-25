@@ -1,17 +1,41 @@
 .navbar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 24px;
+  flex-direction: column;
+  padding: 0;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
 
-.navbar-left,
-.navbar-right {
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+}
+
+.navbar-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.navbar-auth {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+}
+
+.navbar-divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.navbar-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 24px;
 }
 
 .nav-link {

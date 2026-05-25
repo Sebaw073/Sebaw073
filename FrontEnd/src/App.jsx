@@ -40,33 +40,41 @@ function App() {
   return (
     <>
       <nav className="navbar">
-        <div className="navbar-left">
-          <NavLink to="/" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-            Tienda
-          </NavLink>
-          <NavLink to="/favoritos" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-            Favoritos
-          </NavLink>
+        <div className="navbar-top">
+          <span className="navbar-brand">Tienda Milu</span>
+          <div className="navbar-auth">
+            {isAuthenticated ? (
+              <>
+                <span className="nav-user">{user.nombre}</span>
+                <button className="nav-logout-btn" onClick={handleLogout}>
+                  Cerrar sesión
+                </button>
+              </>
+            ) : (
+              <>
+                <NavLink to="/login" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                  Iniciar sesión
+                </NavLink>
+                <NavLink to="/register" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                  Registrarse
+                </NavLink>
+              </>
+            )}
+          </div>
         </div>
-        <div className="navbar-right">
-          {isAuthenticated ? (
-            <>
-              <span className="nav-user">{user.nombre}</span>
-              <button className="nav-logout-btn" onClick={handleLogout}>
-                Cerrar sesión
-              </button>
-            </>
-          ) : (
-            <>
-              <NavLink to="/login" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                Iniciar sesión
+        {isAuthenticated && (
+          <>
+            <div className="navbar-divider" />
+            <div className="navbar-bottom">
+              <NavLink to="/" end className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                Tienda
               </NavLink>
-              <NavLink to="/register" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                Registrarse
+              <NavLink to="/favoritos" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                Favoritos
               </NavLink>
-            </>
-          )}
-        </div>
+            </div>
+          </>
+        )}
       </nav>
       <Routes>
         <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
